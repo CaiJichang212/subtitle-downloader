@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Environment & local state
+.env
+.env.*
+*.env
+*.bak
+*.tmp
+*.log
+
+# Downloaded archives / temporary test artifacts
+downloads/
+*.rar
+*.zip
+*.7z
