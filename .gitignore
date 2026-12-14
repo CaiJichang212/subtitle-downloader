@@ -17,11 +17,21 @@ build/
 # OS & editor artifacts
 .DS_Store
 Thumbs.db
+.idea/
+.vscode/
 *.swp
 *.swo
 *~
 
-# Runtime logs & temporary outputs
+# Runtime logs, scratch outputs & downloaded test media/archives
 *.log
 tmp/
 temp/
+subtitle_dl_*/
+*.srt
+*.ass
+*.ssa
+*.vtt
+*.zip
+*.rar
+*.7z
