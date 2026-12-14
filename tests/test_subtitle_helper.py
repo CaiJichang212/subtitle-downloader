@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline stdlib unit tests for subtitle_helper.py v1.0.0."""
+"""Offline stdlib unit tests for subtitle_helper.py v1.1.0."""
 
 from __future__ import annotations
 
@@ -7,6 +7,7 @@ import gzip
 import io
 import json
 import sys
+import tarfile
 import tempfile
 import unittest
 import zipfile
@@ -82,6 +83,8 @@ class TestLanguageNormalizationAndDetection(unittest.TestCase):
         self.assertEqual(sh.classify_filename_lang("Show.S01E01.繁體雙語.ass"), "bilingual-hant")
         self.assertEqual(sh.classify_filename_lang("Show.S01E01.简体&英文.srt"), "bilingual-hans")
         self.assertEqual(sh.classify_filename_lang("Show.S01E01.chs.cht.eng.srt"), "bilingual")
+        self.assertEqual(sh.classify_filename_lang("Show.S01E01.zh-Hans.en-US.srt"), "bilingual-hans")
+        self.assertEqual(sh.classify_filename_lang("Show.S01E01.zh-Hant.en-GB.srt"), "bilingual-hant")
         self.assertIsNone(sh.classify_filename_lang("Game.of.Thrones.S02E01.zh.ass"))
 
     def test_en_zh_low_hanzi_ratio_bilingual_and_ass_drawing_skip(self) -> None:
@@ -109,6 +112,58 @@ class TestLanguageNormalizationAndDetection(unittest.TestCase):
         # Pure English content mislabeled .zh-Hans -> en
         self.assertEqual(sh.resolve_final_lang("zh-Hans", "en"), "en")
 
+    def test_ass_fsp_not_dropped_and_custom_format_columns(self) -> None:
+        ass_fsp = (
+            "[Script Info]\nScriptType: v4.00+\n\n"
+            "[Events]\n"
+            "Format: Layer, Start, End, Name, Style, Text\n"
+            "Dialogue: 0,0:00:01.00,0:00:03.00,,Default,{\\fsp2}我们必须面对现实\\NWe must face reality.\n"
+            "Dialogue: 0,0:00:04.00,0:00:06.00,,Default,{\\be1\\fsp1}这是真正的对白\\NThis is real dialogue.\n"
+            "Dialogue: 0,0:00:07.00,0:00:09.00,,Logo,{\\p1}m 0 0 l 100 0 100 100{\\p0}\n"
+            "Dialogue: 0,0:00:10.00,0:00:12.00,,Default,{\\pos(100,200)\\p2}m 0 0 l 50 50{\\p0}\n"
+        )
+        cues, sample = sh.extract_dialogue_sample(ass_fsp, ".ass")
+        self.assertEqual(cues, 2)
+        self.assertIn("我们必须面对现实", sample)
+        self.assertNotIn("m 0 0 l", sample)
+
+    def test_vtt_multiline_style_and_note_ignored(self) -> None:
+        vtt = (
+            "WEBVTT\n\n"
+            "STYLE\n"
+            "::cue {\n"
+            "  color: yellow;\n"
+            "  font-family: Helvetica, Arial, sans-serif;\n"
+            "}\n\n"
+            "NOTE\n"
+            "This is a multi-line English translator comment block that should not skew language.\n\n"
+            "00:01.000 --> 00:03.000\n"
+            "我们必须面对现实，这是纯粹的简体中文字幕。\n\n"
+            "00:04.000 --> 00:06.000\n"
+            "请让他们听见风声，不要再犹豫了。\n"
+        )
+        cues, sample = sh.extract_dialogue_sample(vtt, ".vtt")
+        self.assertEqual(cues, 2)
+        self.assertNotIn("Helvetica", sample)
+        self.assertNotIn("translator comment", sample)
+        self.assertEqual(sh.classify_content_lang(sample), "zh-Hans")
+
+    def test_japanese_monolingual_vs_zh_ja_bilingual(self) -> None:
+        pure_ja = "\n".join([
+            "これはテストの日本語字幕です。明日、東京へ行く予定です。",
+            "彼の言葉には深い意味があると思います。",
+            "新しい季節が始まり、皆で準備をしています。",
+        ] * 5)
+        self.assertEqual(sh.classify_content_lang(pure_ja), "ja")
+
+        zh_ja_bi = "\n".join([
+            "我们必须面对现实，明天就要出发去东京了。",
+            "これはテストの日本語字幕です。明日、東京へ行く予定です。",
+            "他的话里有很深的含义，我们得仔细听。",
+            "彼の言葉には深い意味があると思います。",
+        ] * 4)
+        self.assertEqual(sh.classify_content_lang(zh_ja_bi), "bilingual-hans")
+
 
 class TestEncodingDecoder(unittest.TestCase):
     def test_big5_not_mojibaked_by_gb18030(self) -> None:
@@ -127,6 +182,16 @@ class TestEncodingDecoder(unittest.TestCase):
         decoded, enc = sh.decode_text(raw)
         self.assertEqual(enc, "cp1252")
         self.assertIn("Café", decoded)
+
+    def test_cp1252_curly_apostrophes_not_mangled_by_gb18030(self) -> None:
+        # Curly apostrophes (\x92) before letters form valid 2-byte GB18030 pairs like \x92s -> '抯'
+        raw = (
+            "1\n00:00:01,000 --> 00:00:03,000\n"
+            "It\x92s a trap! Don\x92t go, I\x92m sure he\x92ll know we\x92re here.\n"
+        ).encode("latin1")
+        decoded, enc = sh.decode_text(raw)
+        self.assertEqual(enc, "cp1252")
+        self.assertIn("It’s a trap! Don’t go", decoded)
 
     def test_utf8_bom_and_crlf_normalized_and_corrupt_bom_safe(self) -> None:
         raw = "\ufeffline1\r\nline2\r\n".encode("utf-8")
@@ -326,6 +391,105 @@ class TestArchivesScanRankInstall(unittest.TestCase):
             self.assertEqual(rep["installed_count"], 1)
             self.assertEqual(rep["installed"][0]["episode"], "S03E01")
             self.assertTrue(any("Low cue count" in w for w in rep["warnings"]))
+
+    def test_rank_penalizes_wrong_season_pack_and_boundary_tokens(self) -> None:
+        cands = [
+            {
+                "id": "s02_pack",
+                "title": "Game of Thrones S02 Complete",
+                "release": "Adventure.Configuration.S02.1080p",
+                "is_season_pack": True,
+                "languages": ["bilingual-hans"],
+                "formats": ["ass"],
+                "downloads": 50000,
+            },
+            {
+                "id": "s03_pack",
+                "title": "Game of Thrones S03 Complete",
+                "release": "Game.of.Thrones.S03.1080p.Blu-Ray.DV",
+                "is_season_pack": True,
+                "languages": ["bilingual-hans"],
+                "formats": ["ass"],
+                "downloads": 2000,
+            },
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            cpath = Path(td) / "cands.json"
+            cpath.write_text(json.dumps(cands), encoding="utf-8")
+            rc, ranked = _run_cli([
+                "rank",
+                "--candidates", str(cpath),
+                "--missing-episodes", "S03E01-E10",
+                "--lang", "bilingual",
+                "--release-tokens", "BluRay,DV,NF",
+                "--format", "ass",
+            ])
+            self.assertEqual(rc, 0)
+            self.assertEqual(ranked[0]["id"], "s03_pack")
+            self.assertTrue(any("season_mismatch" in r for r in ranked[1]["_reasons"]))
+            # "dv" must NOT match "Adventure", "nf" must NOT match "Configuration"
+            self.assertFalse(any("release_tokens:" in r for r in ranked[1]["_reasons"]))
+            # "BluRay" must match "Blu-Ray" and "DV" must match "DV"
+            self.assertTrue(any("BluRay" in r and "DV" in r for r in ranked[0]["_reasons"]))
+
+    def test_magic_byte_sniffing_tar_symlink_block_and_nested_isolation(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            # 1. ZIP disguised with .rar extension must still unpack via magic-byte sniffing
+            misnamed_rar = root / "Show.S03E01.rar"
+            with zipfile.ZipFile(misnamed_rar, "w") as zf:
+                zf.writestr("Show.S03E01.chs.srt", _make_srt(["这是第一集的简体中文字幕内容。"] * 25))
+                # Nested broken HTML file disguised as .zip must NOT abort sibling valid subtitle
+                zf.writestr("broken_ep02.zip", "<!DOCTYPE html><html>502</html>")
+
+            # 2. Malicious tar with symlink must be rejected
+            evil_tar = root / "evil.tar"
+            with tarfile.open(evil_tar, "w") as tf:
+                ti = tarfile.TarInfo("leak.srt")
+                ti.type = tarfile.SYMTYPE
+                ti.linkname = "/etc/passwd"
+                tf.addfile(ti)
+            with self.assertRaises(RuntimeError):
+                sh.extract_archive(evil_tar, root / "tar_out")
+
+            target = root / "Season 03"
+            target.mkdir()
+            # Bare episode video name inside Season 03 folder must resolve to S03E01
+            (target / "01.mp4").write_bytes(b"")
+
+            rc, rep = _run_cli([
+                "install",
+                "--inputs", str(misnamed_rar),
+                "--target-dir", str(target),
+                "--lang", "zh-Hans",
+                "--only-matched",
+            ])
+            self.assertEqual(rc, 0)
+            self.assertEqual(rep["installed_count"], 1)
+            self.assertEqual(rep["skipped_exists_count"], 0)
+            self.assertTrue((target / "01.chs.srt").exists())
+            self.assertEqual(len(rep["errors"]), 1)
+            self.assertIn("Nested archive extraction failed", rep["errors"][0])
+
+    def test_keep_mode_disambiguates_duplicate_filenames(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            zpath = root / "multi_season.zip"
+            with zipfile.ZipFile(zpath, "w") as zf:
+                zf.writestr("S01/01.srt", _make_srt(["这是第一季第一集的简体中文字幕内容。"] * 25))
+                zf.writestr("S02/01.srt", _make_srt(["这是第二季第一集的简体中文字幕内容。"] * 25))
+            target = root / "out"
+            rc, rep = _run_cli([
+                "install",
+                "--inputs", str(zpath),
+                "--target-dir", str(target),
+                "--lang", "zh-Hans",
+                "--rename-mode", "keep",
+            ])
+            self.assertEqual(rc, 0)
+            self.assertEqual(rep["installed_count"], 2)
+            dests = {Path(x["dest_path"]).name for x in rep["installed"]}
+            self.assertEqual(len(dests), 2)
 
 
 if __name__ == "__main__":

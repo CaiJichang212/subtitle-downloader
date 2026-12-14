@@ -13,7 +13,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/CaiJichang212/subtitle-downloader/releases"><img src="https://img.shields.io/badge/Version-v1.0.0-blue?style=flat-square" alt="Version" /></a>
+    <a href="https://github.com/CaiJichang212/subtitle-downloader/releases"><img src="https://img.shields.io/badge/Version-v1.1.0-blue?style=flat-square" alt="Version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
     <a href="https://github.com/CaiJichang212/subtitle-downloader/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/subtitle-downloader?style=flat-square&logo=github" alt="GitHub Stars" /></a>
     <a href="https://github.com/CaiJichang212/subtitle-downloader/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/subtitle-downloader?style=flat-square&logo=git" alt="GitHub Forks" /></a>
@@ -75,7 +75,7 @@ Measured from full *Game of Thrones* Season 2 (10 eps) and Season 3 (10 eps) pro
 | **False CAPTCHA Human Wait** | 273s (43.5%) | 156s (50.0%) | **0s (zero trigger words)** |
 | **Browser Script Calls** | 8 calls (13 LLM turns) | 8 calls (13 LLM turns) | **2 calls (2–3 LLM turns)** |
 | **Sandbox Blocks / Prompts** | Fell back to ad-hoc script | 2 approval prompts (24s) | **0 (runs in sandbox)** |
-| **Language & Encoding Accuracy** | `.zh.ass` & Big5 edge bugs | Silent `release_note: null` | **14 offline regression tests** |
+| **Language & Encoding Accuracy** | `.zh.ass` & Big5 edge bugs | Silent `release_note: null` | **21 offline regression tests** |
 
 ---
 
@@ -152,6 +152,7 @@ subtitle-downloader/
 
 | Version | Highlights |
 | :--- | :--- |
+| **`v1.1`** | Fixed ASS `{\fsp}` false drawing drops, pure Japanese vs ZH-JA bilingual misclassification, WebVTT `STYLE`/`NOTE` pollution, and CP1252 curly-apostrophe GB18030 corruption; added archive magic-byte sniffing, cross-version symlink guards, non-interactive extractor timeouts/fallbacks, and nested archive error isolation; fixed `rank` cross-season pack scoring, token boundary matching, season-dir video context, and `keep`-mode filename collisions; expanded suite to 21 offline tests |
 | **`v1.0`** | Packaged as a standalone Antigravity plugin with `subtitle-dl` CLI; deterministic 2-turn SubHD XHR download recipe & zero-false-positive script hygiene; fixed 20+ language, Big5, CP936 ZIP, nested archive, and episode-matching bugs; added 14 offline unit tests & E1–E9 error playbook |
 | **`v0.1`** | Initial standalone skill prototype with basic SubHD workflow and `subtitle_helper.py` |
 

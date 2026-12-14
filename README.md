@@ -13,7 +13,7 @@
   </p>
 
   <p>
-    <a href="https://github.com/CaiJichang212/subtitle-downloader/releases"><img src="https://img.shields.io/badge/Version-v1.0.0-blue?style=flat-square" alt="Version" /></a>
+    <a href="https://github.com/CaiJichang212/subtitle-downloader/releases"><img src="https://img.shields.io/badge/Version-v1.1.0-blue?style=flat-square" alt="Version" /></a>
     <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License" /></a>
     <a href="https://github.com/CaiJichang212/subtitle-downloader/stargazers"><img src="https://img.shields.io/github/stars/CaiJichang212/subtitle-downloader?style=flat-square&logo=github" alt="GitHub Stars" /></a>
     <a href="https://github.com/CaiJichang212/subtitle-downloader/network/members"><img src="https://img.shields.io/github/forks/CaiJichang212/subtitle-downloader?style=flat-square&logo=git" alt="GitHub Forks" /></a>
@@ -75,7 +75,7 @@ flowchart LR
 | **假 CAPTCHA 人工等待** | 273s（43.5%） | 156s（50.0%） | **0s（触发词彻底清零）** |
 | **浏览器脚本调用次数** | 8 次（13 轮 LLM） | 8 次（13 轮 LLM） | **2 次（2–3 轮 LLM）** |
 | **沙箱权限失败 / 审批** | 失败退化为手写脚本 | 2 次人工审批（24s） | **0 次（插件目录沙箱直跑）** |
-| **语言与编码可靠性** | `.zh.ass` 易误判 / Big5 易乱码 | 本地无片源时 `release_note` 为空 | **14 项回归单测 100% 覆盖** |
+| **语言与编码可靠性** | `.zh.ass` 易误判 / Big5 易乱码 | 本地无片源时 `release_note` 为空 | **21 项回归单测 100% 覆盖** |
 
 ---
 
@@ -115,7 +115,7 @@ subtitle-dl install \
 ```
 
 在 Antigravity 对话中也可直接触发：
-> 「帮我给 `/Users/lzc/Movies/权力的游戏 第三季/1视频和字幕` 下载简体中英双语 ASS 字幕并按视频名自动对齐。」
+> 「帮我给 `/path/to/权力的游戏 第三季/1视频和字幕` 下载简体中英双语 ASS 字幕并按视频名自动对齐。」
 
 ---
 
@@ -155,6 +155,7 @@ subtitle-downloader/
 
 | 版本 | 核心里程碑 |
 | :--- | :--- |
+| **`v1.1`** | 修复 ASS `{\fsp}` 字距标签误杀、纯日语字幕误判双语、WebVTT 多行 `STYLE`/`NOTE` 污染与 CP1252 弯引号被 GB18030 静默乱码；新增压缩包魔数嗅探、全版本 `tar`/外部解压器 symlink 防护、非交互超时回退链与嵌套包故障隔离；修复 `rank` 错季合集误加高分、token 边界误伤与 `keep` 模式同名覆盖；单元测试扩充至 21 项 |
 | **`v1.0`** | 迁移升级为标准 Antigravity 插件；新增 `subtitle-dl` 全局 CLI；重构 SubHD 2 轮确定性 XHR 配方与零误报脚本卫生护栏；修复双语/简繁/Big5/CP936/嵌套包/跨季碰撞等 20+ 项核心缺陷；补齐 14 项离线回归测试与 E1–E9 排障手册 |
 | **`v0.1`** | 初始松散技能原型，实现 SubHD 基础检索下载与 `subtitle_helper.py` 雏形 |
 

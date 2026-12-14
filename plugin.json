@@ -1,7 +1,7 @@
 {
   "name": "subtitle-downloader",
   "displayName": "Subtitle Downloader",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "High-speed, extensible subtitle downloader plugin for TV shows and movies: deterministic 2-turn SubHD browser downloads with zero-false-positive script hygiene, season-pack ranking, CP936/nested archive extraction, bilingual-hans/hant content detection, encoding normalization, and video-matched auto-renaming.",
   "logo": "assets/logo.svg",
   "suggestedPrompts": [

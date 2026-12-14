@@ -3,18 +3,18 @@ name: subtitle-downloader
 description: >-
   Search, download, extract, language-filter, validate, and auto-rename subtitles
   for TV shows and movies from subtitle platforms into a target directory.
-  v1.0.0 ships as an Antigravity plugin with deterministic 2-turn SubHD browser
+  v1.1.0 ships as an Antigravity plugin with deterministic 2-turn SubHD browser
   downloads, zero-false-positive script hygiene, season-pack ranking, CP936/nested
   archive extraction, bilingual-hans/hant detection, and video-matched auto-renaming.
   Use when the user asks to download subtitles (下载字幕 / 找字幕 / 匹配中文字幕 / 下载外挂字幕)
   by specifying a show/movie title, subtitle language, and target path.
 ---
 
-# Subtitle Downloader Skill (v1.0.0)
+# Subtitle Downloader Skill (v1.1.0)
 
 An extensible, high-speed end-to-end workflow to search, download, extract, filter, validate, and install external subtitles (`.srt` / `.ass` / `.ssa` / `.vtt`) for movies and TV series.
 
-- **Current providers (v1.0.0)**: `subhd` (SubHD — see [references/providers/subhd.md](./references/providers/subhd.md))
+- **Current providers (v1.1.0)**: `subhd` (SubHD — see [references/providers/subhd.md](./references/providers/subhd.md))
 - **Extensibility**: Multi-platform commonality/variability architecture in [references/platform-architecture.md](./references/platform-architecture.md)
 - **Error Playbook**: Reusable failure modes & deterministic fixes in [references/error-playbook.md](./references/error-playbook.md)
 - **Local helper CLI**: `subtitle-dl` (fallback: `~/.gemini/config/plugins/subtitle-downloader/bin/subtitle-dl`, zero external Python dependencies)

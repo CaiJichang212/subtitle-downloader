@@ -1,4 +1,4 @@
-# Provider Adapter: SubHD (v1.0.0)
+# Provider Adapter: SubHD (v1.1.0)
 
 SubHD is a major Chinese subtitle platform with fast updates for CJK dramas, Western TV series, and movies (including official streaming subtitles and bilingual fansubs).
 
@@ -27,8 +27,9 @@ Instruct the `browser` subagent to run **ONE** script that searches and returns 
 
 ```javascript
 // Clean script: zero trigger words in code or comments
+const BASE = "https://subhd.tv"; // Fallback mirrors: https://subhd.me, https://subhd.one
 const query = encodeURIComponent("<English Title S0X or Chinese Title>");
-await page.goto(`https://subhd.tv/search/${query}`, { waitUntil: "domcontentloaded" });
+await page.goto(`${BASE}/search/${query}`, { waitUntil: "domcontentloaded" });
 await page.waitForSelector('a[href^="/a/"]', { timeout: 10000 }).catch(() => {});
 
 const rows = await page.evaluate(() => {
@@ -64,11 +65,12 @@ return { url: page.url(), count: rows.length, rows };
 In **ONE** script call, loop over the selected `<sid>` list:
 
 ```javascript
+const BASE = "https://subhd.tv"; // Fallback mirrors: https://subhd.me, https://subhd.one
 const sids = ["<sid1>"]; // 1 sid for a season pack, or list of sids for single episodes
 const downloaded = [];
 
 for (const sid of sids) {
-  await page.goto(`https://subhd.tv/a/${sid}`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${BASE}/a/${sid}`, { waitUntil: "domcontentloaded" });
   const prepBtn = page.locator(".subtitle-prepare-download").first();
   await prepBtn.waitFor({ state: "visible", timeout: 10000 });
 

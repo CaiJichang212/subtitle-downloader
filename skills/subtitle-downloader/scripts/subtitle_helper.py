@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-subtitle_helper.py (v1.0.0) — Platform-agnostic local CLI helper for subtitle-downloader plugin.
+subtitle_helper.py (v1.1.0) — Platform-agnostic local CLI helper for subtitle-downloader plugin.
 
 Subcommands:
   scan     Inspect target directory videos & existing subtitles, output missing targets JSON.
@@ -151,8 +151,7 @@ _SIMP_RAW = (
     "闲间闷闸闹闻闽阀阁阅阉阎阐阔队阳阴阵阶阻阿际陆陈险随隐隶难雇雏雕虽霜雾露静响页顶项顺须"
     "顽顾顿颁颂预颅领颇颈颊颐频颗题额颜颠颤风飘飙飞食饥饭饮饰饱饲饶饺饼饵养饿馁馆馈馏马驭驯"
     "驰驱驳驴驶驷驸驹驻驼驾驿骂骄骆骇验骏骑骗骚骤骨体高鬓闹郁鬼魅魔鱼鲁鲜鲤鲸鳄鸟鸡鸣鸥鸦鸭"
-    "鹅鸽鸿鹊鹏鹤鹰鹿麦麻黄齐齿龄龙龟选递途通速造逢连迟迹追退送适逃逆选逊逍透逐递途逗通逛逝"
-    "逞速造逢连逮进远违连迟迹追退送适逃选遗遥遭遮迁迈还这进远违连迟迹"
+    "鹅鸽鸿鹊鹏鹤鹰鹿麦麻黄齐齿龄龙龟选递途通速造逢连迟迹追退送适逃逆逊逍透逗逛逝逞逮远违遗遥遭遮迁迈"
 )
 _TRAD_RAW = (
     "這個們為說對時會發過來沒還從經現實讓點電話車門問關頭開聽覺應該樣邊進給難離證視頻號體麼誰"
@@ -164,8 +163,7 @@ _TRAD_RAW = (
     "閒間悶閘鬧聞閩閥閣閱閹閻闡闊隊陽陰陣階阻阿際陸陳險隨隱隸難僱雛雕雖霜霧露靜響頁頂項順須"
     "頑顧頓頒頌預顱領頗頸頰頤頻顆題額顏顛顫風飄飆飛食飢飯飲飾飽飼饒餃餅餌養餓餒館饋餾馬馭馴"
     "馳驅駁驢駛駟駙駒駐駝駕驛罵驕駱駭驗駿騎騙騷驟骨體高鬢鬧鬱鬼魅魔魚魯鮮鯉鯨鱷鳥雞鳴鷗鴉鴨"
-    "鵝鴿鴻鵲鵬鶴鷹鹿麥麻黃齊齒齡龍龜選遞途通速造逢連遲跡追退送適逃逆選遜逍透逐遞途逗通逛逝"
-    "逞速造逢連逮進遠違連遲跡追退送適逃選遺遙遭遮遷邁還這進遠違連遲跡"
+    "鵝鴿鴻鵲鵬鶴鷹鹿麥麻黃齊齒齡龍龜選遞途通速造逢連遲跡追退送適逃逆遜逍透逗逛逝逞逮遠違遺遙遭遮遷邁"
 )
 _SIMP_SET = set(_SIMP_RAW)
 _TRAD_SET = set(_TRAD_RAW)
@@ -474,16 +472,16 @@ def classify_filename_lang(filename: str) -> Optional[str]:
         r"简英|簡英",
         r"简体[&._\-+/ ]+英[文语語]?|簡體[&._\-+/ ]+英[文语語]?",
         r"简[&._\-+/ ]+英",
-        r"(?:^|[.\-_ \[\(])(?:chs|sc|zh[-_]?cn)[&._\-+/ ]+(?:eng|en|kor|kr|jpn|jp)(?:[.\-_ \]\)]|$)",
-        r"(?:^|[.\-_ \[\(])(?:eng|en|kor|kr|jpn|jp)[&._\-+/ ]+(?:chs|sc|zh[-_]?cn)(?:[.\-_ \]\)]|$)",
+        r"(?:^|[.\-_ \[\(])(?:chs|sc|zh[-_]?cn|zh[-_]?hans|hans)[&._\-+/ ]+(?:eng|en(?:[-_](?:us|gb|au|ca))?|kor|kr|jpn|jp)(?:[.\-_ \]\)]|$)",
+        r"(?:^|[.\-_ \[\(])(?:eng|en(?:[-_](?:us|gb|au|ca))?|kor|kr|jpn|jp)[&._\-+/ ]+(?:chs|sc|zh[-_]?cn|zh[-_]?hans|hans)(?:[.\-_ \]\)]|$)",
     ]
     bilingual_hant_pats = [
         r"繁英",
         r"繁体[&._\-+/ ]+英[文语語]?|繁體[&._\-+/ ]+英[文语語]?",
         r"繁[&._\-+/ ]+英",
         r"繁體雙語|繁体双语",
-        r"(?:^|[.\-_ \[\(])(?:cht|tc|zh[-_]?tw|zh[-_]?hk)[&._\-+/ ]+(?:eng|en|kor|kr|jpn|jp)(?:[.\-_ \]\)]|$)",
-        r"(?:^|[.\-_ \[\(])(?:eng|en|kor|kr|jpn|jp)[&._\-+/ ]+(?:cht|tc|zh[-_]?tw|zh[-_]?hk)(?:[.\-_ \]\)]|$)",
+        r"(?:^|[.\-_ \[\(])(?:cht|tc|zh[-_]?tw|zh[-_]?hk|zh[-_]?hant|hant)[&._\-+/ ]+(?:eng|en(?:[-_](?:us|gb|au|ca))?|kor|kr|jpn|jp)(?:[.\-_ \]\)]|$)",
+        r"(?:^|[.\-_ \[\(])(?:eng|en(?:[-_](?:us|gb|au|ca))?|kor|kr|jpn|jp)[&._\-+/ ]+(?:cht|tc|zh[-_]?tw|zh[-_]?hk|zh[-_]?hant|hant)(?:[.\-_ \]\)]|$)",
     ]
     bilingual_generic_pats = [
         r"双语|雙語|双字|雙字|中英|中韩|中韓|中日|bilingual",
@@ -497,8 +495,8 @@ def classify_filename_lang(filename: str) -> Optional[str]:
 
     if is_bi_gen or (is_bi_hans and is_bi_hant):
         # Refine generic bilingual only if exclusively simp or trad hint is present
-        has_simp_hint = bool(re.search(r"简体|簡體|简中|簡中|(?:^|[.\-_ \[\(])chs(?:[.\-_ \]\)]|$)", low))
-        has_trad_hint = bool(re.search(r"繁体|繁體|繁中|(?:^|[.\-_ \[\(])cht(?:[.\-_ \]\)]|$)", low))
+        has_simp_hint = bool(re.search(r"简体|簡體|简中|簡中|(?:^|[.\-_ \[\(])(?:chs|zh[-_]hans|hans)(?:[.\-_ \]\)]|$)", low))
+        has_trad_hint = bool(re.search(r"繁体|繁體|繁中|(?:^|[.\-_ \[\(])(?:cht|zh[-_]hant|hant)(?:[.\-_ \]\)]|$)", low))
         if has_simp_hint and not has_trad_hint:
             return "bilingual-hans"
         if has_trad_hint and not has_simp_hint:
@@ -509,13 +507,14 @@ def classify_filename_lang(filename: str) -> Optional[str]:
     if is_bi_hant and not is_bi_hans:
         return "bilingual-hant"
 
-    # 2. Explicit English locale tags BEFORE Chinese short codes (fixes en-GB -> zh-Hans)
-    if re.search(r"(?:^|[.\-_ \[\(])en[-_](?:gb|us|au|ca)(?:[.\-_ \]\)]|$)", low):
-        return "en"
+    # 2. Mask explicit English locale tags BEFORE Chinese short codes (fixes en-GB -> zh-Hans while keeping zh-Hans.en-US bilingual)
+    en_locale_re = r"(?:^|[.\-_ \[\(])en[-_](?:gb|us|au|ca)(?:[.\-_ \]\)]|$)"
+    has_en_locale = bool(re.search(en_locale_re, low))
+    low_no_en_locale = re.sub(r"en[-_](?:gb|us|au|ca)", "enlocale", low)
 
     # 3. Traditional vs Simplified Chinese
     # Guard 'tc' against TeleCine (1080p.TC / 720p.TC / HDTC) by requiring trailing tag before ext
-    stem_low = Path(low).stem
+    stem_low = Path(low_no_en_locale).stem
     has_tc_lang = bool(re.search(r"(?:^|[.\-_ \[\(])tc$", stem_low)) and not bool(
         re.search(r"(?:1080p|720p|2160p|480p|hd)[.\-_ ]tc$", stem_low)
     )
@@ -527,9 +526,9 @@ def classify_filename_lang(filename: str) -> Optional[str]:
         r"(?:^|[.\-_ \[\(])(?:chs|sc|gb|hans|zh[-_]hans|zh[-_]cn|cn)(?:[.\-_ \]\)]|$)",
         r"简体|簡體|简中|簡中|简字",
     ]
-    is_trad = has_tc_lang or any(re.search(p, low) for p in trad_patterns)
-    is_simp = any(re.search(p, low) for p in simp_patterns)
-    has_en_tag = bool(re.search(r"(?:^|[.\-_ \[\(])(?:eng|en)(?:[.\-_ \]\)]|$)|英文|英语|英語", low))
+    is_trad = has_tc_lang or any(re.search(p, low_no_en_locale) for p in trad_patterns)
+    is_simp = any(re.search(p, low_no_en_locale) for p in simp_patterns)
+    has_en_tag = has_en_locale or bool(re.search(r"(?:^|[.\-_ \[\(])(?:eng|en)(?:[.\-_ \]\)]|$)|英文|英语|英語", low))
 
     if (is_simp or is_trad) and has_en_tag:
         if is_simp and not is_trad:
@@ -560,7 +559,7 @@ def classify_filename_lang(filename: str) -> Optional[str]:
 
 
 def _score_cjk_decoding(text: str, prefer_trad: bool) -> float:
-    """Score decoded CJK text quality to distinguish GB18030 vs Big5 accurately."""
+    """Score decoded CJK text quality to distinguish GB18030 vs Big5 vs Western CP1252."""
     if not text:
         return -1e9
     sample = text[:8000]
@@ -568,11 +567,13 @@ def _score_cjk_decoding(text: str, prefer_trad: bool) -> float:
     good = 0
     bad = 0
     script_hits = 0
+    hanzi_count = 0
     for ch in sample:
         code = ord(ch)
         if ch in "\n\r\t" or 0x20 <= code <= 0x7E:
             good += 1
         elif 0x4E00 <= code <= 0x9FFF:
+            hanzi_count += 1
             good += 2
             if prefer_trad and ch in _TRAD_ONLY:
                 script_hits += 4
@@ -587,7 +588,46 @@ def _score_cjk_decoding(text: str, prefer_trad: bool) -> float:
             bad += 3
         else:
             bad += 1
+    # Penalize isolated single Hanzi glued to ASCII words (classic CP1252 curly apostrophe mojibake like "It抯")
+    isolated_glued = len(
+        re.findall(r"(?:[A-Za-z][\u4e00-\u9fff](?![\u4e00-\u9fff])|(?<![\u4e00-\u9fff])[\u4e00-\u9fff][A-Za-z])", sample)
+    )
+    hanzi_runs = len(re.findall(r"[\u4e00-\u9fff]{2,}", sample))
+    if isolated_glued > 0 and hanzi_runs == 0:
+        bad += isolated_glued * 12
+    elif isolated_glued > hanzi_runs * 2:
+        bad += isolated_glued * 4
+    if hanzi_count > 0 and hanzi_runs == 0 and script_hits == 0:
+        bad += hanzi_count * 4
     return (good + script_hits - bad * 2) / max(n, 1)
+
+
+_CP1252_COMMON_PUNCT = set("‘’“”–—…•€£¥©®™°±·«»¿¡")
+
+
+def _score_cp1252_decoding(text: str) -> float:
+    """Score decoded CP1252 Western text; heavily penalizes consecutive non-ASCII mojibake runs from CJK bytes."""
+    if not text:
+        return -1e9
+    sample = text[:8000]
+    n = len(sample)
+    good = 0
+    bad = 0
+    for ch in sample:
+        code = ord(ch)
+        if ch in "\n\r\t" or 0x20 <= code <= 0x7E:
+            good += 1
+        elif ch in _CP1252_COMMON_PUNCT or (0xC0 <= code <= 0xFF and code not in (0xD7, 0xF7)):
+            good += 1
+        elif code < 0x20 or code == 0xFFFD:
+            bad += 6
+        else:
+            bad += 2
+    # Genuine CJK bytes decoded as CP1252 create runs of 2+ consecutive non-ASCII chars (e.g. "ÄãºÃÊÀ½ç")
+    non_ascii_runs = re.findall(r"[^\x00-\x7f]{2,}", sample)
+    for run in non_ascii_runs:
+        bad += len(run) * 5
+    return (good - bad * 2) / max(n, 1)
 
 
 def decode_text(raw: bytes) -> Tuple[str, str]:
@@ -615,25 +655,27 @@ def decode_text(raw: bytes) -> Tuple[str, str]:
     except UnicodeDecodeError:
         pass
 
-    # 3. Compare GB18030 vs Big5 when non-UTF8 bytes exist (prevents GB18030 silently mangling Big5)
-    cjk_candidates: List[Tuple[float, str, str]] = []
+    # 3. Compare Big5, GB18030, and Western CP1252 via quality scoring
+    # (prevents GB18030 silently mangling Big5 OR CP1252 curly apostrophes like "It's")
+    candidates: List[Tuple[float, str, str]] = []
     for enc, prefer_trad in (("big5", True), ("gb18030", False)):
         try:
             decoded = raw.decode(enc)
             sc = _score_cjk_decoding(decoded, prefer_trad=prefer_trad)
-            cjk_candidates.append((sc, enc, decoded))
+            candidates.append((sc, enc, decoded))
         except UnicodeDecodeError:
             continue
-    if cjk_candidates:
-        cjk_candidates.sort(key=lambda x: x[0], reverse=True)
-        _, best_enc, best_text = cjk_candidates[0]
-        return best_text.replace("\r\n", "\n").replace("\r", "\n"), best_enc
-
-    # 4. Western cp1252 fallback (never try BOM-less utf-16 before cp1252!)
     try:
-        return raw.decode("cp1252").replace("\r\n", "\n").replace("\r", "\n"), "cp1252"
+        decoded_cp = raw.decode("cp1252")
+        sc_cp = _score_cp1252_decoding(decoded_cp)
+        candidates.append((sc_cp, "cp1252", decoded_cp))
     except UnicodeDecodeError:
         pass
+
+    if candidates:
+        candidates.sort(key=lambda x: x[0], reverse=True)
+        _, best_enc, best_text = candidates[0]
+        return best_text.replace("\r\n", "\n").replace("\r", "\n"), best_enc
 
     return raw.decode("utf-8", errors="replace").replace("\r\n", "\n").replace("\r", "\n"), "utf-8-lossy"
 
@@ -662,11 +704,15 @@ def extract_dialogue_sample(text: str, ext: str) -> Tuple[int, str]:
         time_re = re.compile(
             r"(?:\d{1,2}:)?\d{2}:\d{2}[,.]\d{3}\s*-->\s*(?:\d{1,2}:)?\d{2}:\d{2}[,.]\d{3}"
         )
+        in_cue = False
         for ln in lines:
             s = ln.strip()
             if time_re.search(s):
                 cues += 1
-            elif s and not s.isdigit() and not s.startswith(("WEBVTT", "NOTE", "STYLE", "REGION")):
+                in_cue = True
+            elif not s:
+                in_cue = False
+            elif in_cue:
                 cleaned = re.sub(r"<[^>]+>", "", s)
                 cleaned = re.sub(r"\{[^}]+\}", "", cleaned).strip()
                 if cleaned:
@@ -677,18 +723,33 @@ def extract_dialogue_sample(text: str, ext: str) -> Tuple[int, str]:
         cues = 0
         dialogue_main: List[str] = []
         dialogue_all: List[str] = []
+        in_events = False
+        style_idx = 3
+        text_idx = 9
         for ln in lines:
-            if not ln.startswith("Dialogue:"):
+            stripped = ln.lstrip()
+            low_stripped = stripped.lower()
+            if low_stripped.startswith("["):
+                in_events = low_stripped.startswith("[events]")
                 continue
-            parts = ln.split(",", 9)
-            if len(parts) < 10:
+            if in_events and low_stripped.startswith("format:"):
+                cols = [c.strip().lower() for c in stripped.split(":", 1)[1].split(",")]
+                if "style" in cols:
+                    style_idx = cols.index("style")
+                if "text" in cols:
+                    text_idx = cols.index("text")
                 continue
-            raw_text = parts[9]
-            # Skip ASS vector drawing cues ({\p1}..{\p9})
-            if re.search(r"\{\\[^}]*\\?p[1-9]", raw_text):
+            if not stripped.startswith("Dialogue:"):
+                continue
+            parts = stripped.split(",", text_idx)
+            if len(parts) <= text_idx:
+                continue
+            raw_text = parts[text_idx]
+            # Skip ASS vector drawing cues ({\p1}..{\p9}), without false-matching {\fsp2} font spacing
+            if re.search(r"\{[^}]*\\p[1-9]\d*(?=[\\}])", raw_text):
                 continue
             cues += 1
-            style = parts[3].strip().lower()
+            style = parts[style_idx].strip().lower() if style_idx < len(parts) else ""
             cleaned = re.sub(r"\{[^}]*\}", "", raw_text)
             cleaned = cleaned.replace("\\N", " ").replace("\\n", " ").replace("\\h", " ").strip()
             if not cleaned:
@@ -703,7 +764,7 @@ def extract_dialogue_sample(text: str, ext: str) -> Tuple[int, str]:
 
 
 def classify_content_lang(sample: str) -> str:
-    """Classify subtitle language from dialogue sample, distinguishing bilingual-hans/hant accurately."""
+    """Classify subtitle language from dialogue sample, distinguishing bilingual-hans/hant and pure Japanese accurately."""
     if not sample:
         return "unknown"
 
@@ -717,40 +778,61 @@ def classify_content_lang(sample: str) -> str:
     trad_hits = sum(1 for ch in sample if ch in _TRAD_ONLY)
     is_trad = trad_hits > simp_hits * 1.5 and trad_hits >= 5
 
-    # Per-line co-occurrence for accurate EN-ZH bilingual detection even when Hanzi ratio is 12%-23%
+    # Per-line co-occurrence for accurate EN-ZH & JA-ZH bilingual detection
     lines = [ln for ln in sample.splitlines() if ln.strip()]
     lines_with_hanzi = 0
     lines_with_latin = 0
+    lines_with_kana = 0
+    lines_with_hanzi_no_kana = 0
     bilingual_lines = 0
     for ln in lines:
         has_h = any("\u4e00" <= ch <= "\u9fff" for ch in ln)
         has_l = sum(1 for ch in ln if ("A" <= ch <= "Z" or "a" <= ch <= "z")) >= 3
+        has_k = any("\u3040" <= ch <= "\u30ff" for ch in ln)
         if has_h:
             lines_with_hanzi += 1
+            if not has_k:
+                lines_with_hanzi_no_kana += 1
         if has_l:
             lines_with_latin += 1
+        if has_k:
+            lines_with_kana += 1
         if has_h and has_l:
             bilingual_lines += 1
 
-    # Bilingual check (Western dramas often have ~15%-23% Hanzi + ~75%-85% Latin)
     hanzi_ratio = hanzi / total
     latin_ratio = latin / total
+    kana_ratio = kana / total
+    hangul_ratio = hangul / total
+
+    # Pure Japanese naturally mixes 30-45% Kanji + 55-70% Kana on the same lines;
+    # only classify as ZH-JA bilingual when substantial pure-Chinese (Hanzi without Kana) lines exist.
+    if kana_ratio >= 0.12:
+        has_distinct_zh_lines = (
+            hanzi >= 20
+            and hanzi_ratio >= 0.08
+            and lines_with_hanzi_no_kana >= 4
+            and (lines_with_hanzi_no_kana / max(lines_with_hanzi, 1)) >= 0.25
+        )
+        if has_distinct_zh_lines and lines_with_kana >= 4:
+            return "bilingual-hant" if is_trad else "bilingual-hans"
+        return "ja"
+
+    # Bilingual check (Western dramas often have ~15%-23% Hanzi + ~75%-85% Latin; KO-ZH has Hangul + Hanzi)
     if hanzi >= 20 and hanzi_ratio >= 0.08:
         is_en_zh_bilingual = (
             latin >= 50
             and latin_ratio >= 0.25
             and (bilingual_lines >= 3 or (lines_with_hanzi >= 4 and lines_with_latin >= 4))
         )
-        is_cjk_bilingual = (hangul / total >= 0.15) or (kana / total >= 0.15)
-        if is_en_zh_bilingual or is_cjk_bilingual:
+        is_ko_zh_bilingual = hangul_ratio >= 0.15
+        if is_en_zh_bilingual or is_ko_zh_bilingual:
             return "bilingual-hant" if is_trad else "bilingual-hans"
 
+    if hangul_ratio >= 0.25:
+        return "ko"
     if hanzi_ratio >= 0.20:
         return "zh-Hant" if is_trad else "zh-Hans"
-    if hangul / total >= 0.25:
-        return "ko"
-    if kana / total >= 0.12:
-        return "ja"
     if latin_ratio >= 0.50:
         return "en"
     return "unknown"
@@ -796,7 +878,7 @@ def _safe_dest(out_dir: Path, member_name: str) -> Path:
 
 
 def _decode_zip_filename(info: zipfile.ZipInfo) -> str:
-    """Decode non-UTF8 Windows CP936/GBK ZIP filenames cleanly."""
+    """Decode non-UTF8 Windows CP936/GBK or Big5 ZIP filenames cleanly."""
     name = info.filename
     if info.flag_bits & 0x800:
         return name
@@ -804,21 +886,125 @@ def _decode_zip_filename(info: zipfile.ZipInfo) -> str:
         raw = name.encode("cp437")
     except UnicodeEncodeError:
         return name
-    for enc in ("utf-8", "gb18030", "big5"):
+    try:
+        return raw.decode("utf-8")
+    except UnicodeDecodeError:
+        pass
+    cands: List[Tuple[float, str]] = []
+    for enc, prefer_trad in (("big5", True), ("gb18030", False)):
         try:
-            return raw.decode(enc)
+            decoded = raw.decode(enc)
+            cands.append((_score_cjk_decoding(decoded, prefer_trad=prefer_trad), decoded))
         except UnicodeDecodeError:
             continue
+    if cands:
+        cands.sort(key=lambda x: x[0], reverse=True)
+        return cands[0][1]
     return name
 
 
-def extract_archive(archive_path: Path, out_dir: Path, depth: int = 0, max_depth: int = 2) -> None:
-    """Extract a single archive (with CP936 ZIP, zip-slip guard, standalone .gz, and nested archives)."""
-    _check_not_html_error(archive_path)
+def _detect_archive_kind(archive_path: Path) -> str:
+    """Sniff archive format by magic bytes first, falling back to file extension."""
+    try:
+        with archive_path.open("rb") as fh:
+            magic = fh.read(16)
+    except OSError:
+        magic = b""
+    if magic.startswith((b"PK\x03\x04", b"PK\x05\x06", b"PK\x07\x08")):
+        return "zip"
+    if magic.startswith(b"Rar!\x1a\x07"):
+        return "rar"
+    if magic.startswith(b"7z\xbc\xaf\x27\x1c"):
+        return "7z"
+    if magic.startswith(b"\x1f\x8b"):
+        return "tar" if tarfile.is_tarfile(archive_path) else "gz"
+
     ext = archive_path.suffix.lower()
+    if ext == ".zip":
+        return "zip"
+    if ext in (".tar", ".tgz", ".gz", ".bz2", ".xz") and tarfile.is_tarfile(archive_path):
+        return "tar"
+    if ext == ".gz":
+        return "gz"
+    if ext == ".rar":
+        return "rar"
+    if ext == ".7z":
+        return "7z"
+    return ext.lstrip(".")
+
+
+def _is_safe_extracted_file(fp: Path, out_dir: Path) -> bool:
+    """Verify an extracted file is not a symlink and resolves strictly inside out_dir."""
+    if fp.is_symlink():
+        return False
+    try:
+        resolved = fp.resolve()
+        root = out_dir.resolve()
+        return resolved == root or str(resolved).startswith(str(root) + os.sep)
+    except OSError:
+        return False
+
+
+def _run_external_extractors(kind: str, archive_path: Path, out_dir: Path, timeout_sec: int = 60) -> None:
+    """Try available external extractors in priority order with non-interactive flags and timeout."""
+    extractors = detect_extractors()
+    cmds: List[List[str]] = []
+    if kind == "rar":
+        if extractors["unrar"]:
+            cmds.append([extractors["unrar"], "x", "-o+", "-idq", "-p-", str(archive_path), str(out_dir) + os.sep])
+        if extractors["unar"]:
+            cmds.append([extractors["unar"], "-f", "-q", "-p", "", "-o", str(out_dir), str(archive_path)])
+        if extractors["7z"]:
+            cmds.append([extractors["7z"], "x", "-y", "-p-", f"-o{out_dir}", str(archive_path)])
+        if extractors["bsdtar"]:
+            cmds.append([extractors["bsdtar"], "-xf", str(archive_path), "-C", str(out_dir)])
+    elif kind == "7z":
+        if extractors["7z"]:
+            cmds.append([extractors["7z"], "x", "-y", "-p-", f"-o{out_dir}", str(archive_path)])
+        if extractors["unar"]:
+            cmds.append([extractors["unar"], "-f", "-q", "-p", "", "-o", str(out_dir), str(archive_path)])
+        if extractors["bsdtar"]:
+            cmds.append([extractors["bsdtar"], "-xf", str(archive_path), "-C", str(out_dir)])
+
+    if not cmds:
+        hint = "install unrar or unar" if kind == "rar" else "install p7zip or unar"
+        raise RuntimeError(f"No extractor available for .{kind} file: {archive_path.name} ({hint})")
+
+    failures: List[str] = []
+    for cmd in cmds:
+        tool_name = Path(cmd[0]).name
+        try:
+            proc = subprocess.run(
+                cmd,
+                stdin=subprocess.DEVNULL,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                timeout=timeout_sec,
+            )
+        except subprocess.TimeoutExpired:
+            failures.append(f"{tool_name}: timed out after {timeout_sec}s")
+            continue
+        if proc.returncode == 0:
+            return
+        err = (proc.stderr or proc.stdout or "").strip()[:240]
+        failures.append(f"{tool_name}: {err or f'exit {proc.returncode}'}")
+    raise RuntimeError(f"Failed to extract {archive_path.name} ({'; '.join(failures)})")
+
+
+def extract_archive(
+    archive_path: Path,
+    out_dir: Path,
+    depth: int = 0,
+    max_depth: int = 2,
+    nested_errors: Optional[List[str]] = None,
+) -> None:
+    """Extract a single archive (with magic-byte sniffing, CP936/Big5 ZIP, symlink/zip-slip guard, and nested isolation)."""
+    _check_not_html_error(archive_path)
+    kind = _detect_archive_kind(archive_path)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    if ext == ".zip":
+    if kind == "zip":
         with zipfile.ZipFile(archive_path, "r") as zf:
             for info in zf.infolist():
                 decoded_name = _decode_zip_filename(info)
@@ -829,54 +1015,30 @@ def extract_archive(archive_path: Path, out_dir: Path, depth: int = 0, max_depth
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 with zf.open(info, "r") as src, dest.open("wb") as dst:
                     shutil.copyfileobj(src, dst)
-    elif ext in (".tar", ".tgz", ".gz", ".bz2", ".xz") and tarfile.is_tarfile(archive_path):
+    elif kind == "tar":
         with tarfile.open(archive_path, "r:*") as tf:
+            safe_members = []
             for m in tf.getmembers():
+                if m.issym() or m.islnk() or not (m.isfile() or m.isdir()):
+                    raise RuntimeError(f"Unsafe tar member type blocked (symlink/special file): {m.name}")
                 _safe_dest(out_dir, m.name)
+                safe_members.append(m)
             extract_kwargs: Dict[str, Any] = {}
             if "filter" in inspect.signature(tf.extractall).parameters:
                 extract_kwargs["filter"] = "data"
-            tf.extractall(out_dir, **extract_kwargs)
-    elif ext == ".gz":
+            tf.extractall(out_dir, members=safe_members, **extract_kwargs)
+    elif kind == "gz":
         # Standalone gzipped subtitle (e.g. episode.srt.gz)
         out_name = archive_path.stem or "subtitle.srt"
         dest = _safe_dest(out_dir, out_name)
         with gzip.open(archive_path, "rb") as src, dest.open("wb") as dst:
             shutil.copyfileobj(src, dst)
-    elif ext == ".rar":
-        extractors = detect_extractors()
-        if extractors["unrar"]:
-            cmd = [extractors["unrar"], "x", "-o+", "-idq", str(archive_path), str(out_dir) + os.sep]
-        elif extractors["unar"]:
-            cmd = [extractors["unar"], "-f", "-q", "-o", str(out_dir), str(archive_path)]
-        elif extractors["7z"]:
-            cmd = [extractors["7z"], "x", "-y", f"-o{out_dir}", str(archive_path)]
-        elif extractors["bsdtar"]:
-            cmd = [extractors["bsdtar"], "-xf", str(archive_path), "-C", str(out_dir)]
-        else:
-            raise RuntimeError(f"No extractor available for .rar file: {archive_path.name} (install unrar or unar)")
-        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        if proc.returncode != 0:
-            err = (proc.stderr or proc.stdout or "").strip()[:300]
-            raise RuntimeError(f"Failed to extract {archive_path.name} via {Path(cmd[0]).name}: {err}")
-    elif ext == ".7z":
-        extractors = detect_extractors()
-        if extractors["7z"]:
-            cmd = [extractors["7z"], "x", "-y", f"-o{out_dir}", str(archive_path)]
-        elif extractors["unar"]:
-            cmd = [extractors["unar"], "-f", "-q", "-o", str(out_dir), str(archive_path)]
-        elif extractors["bsdtar"]:
-            cmd = [extractors["bsdtar"], "-xf", str(archive_path), "-C", str(out_dir)]
-        else:
-            raise RuntimeError(f"No extractor available for .7z file: {archive_path.name} (install p7zip or unar)")
-        proc = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
-        if proc.returncode != 0:
-            err = (proc.stderr or proc.stdout or "").strip()[:300]
-            raise RuntimeError(f"Failed to extract {archive_path.name} via {Path(cmd[0]).name}: {err}")
+    elif kind in ("rar", "7z"):
+        _run_external_extractors(kind, archive_path, out_dir)
     else:
         raise RuntimeError(f"Unsupported archive format: {archive_path}")
 
-    # Recursively unpack nested archives up to max_depth
+    # Recursively unpack nested archives up to max_depth (isolating per-nested failures)
     if depth < max_depth:
         nested: List[Path] = []
         for root, dirs, fnames in os.walk(out_dir):
@@ -885,11 +1047,19 @@ def extract_archive(archive_path: Path, out_dir: Path, depth: int = 0, max_depth
                 if fn.startswith(".") or fn.startswith("._"):
                     continue
                 fp = Path(root) / fn
+                if not _is_safe_extracted_file(fp, out_dir):
+                    continue
                 if fp.suffix.lower() in ARCHIVE_EXTS:
                     nested.append(fp)
         for idx, npath in enumerate(nested):
             nested_out = npath.parent / f"_nested_{idx}_{npath.stem}"
-            extract_archive(npath, nested_out, depth=depth + 1, max_depth=max_depth)
+            try:
+                extract_archive(npath, nested_out, depth=depth + 1, max_depth=max_depth, nested_errors=nested_errors)
+            except Exception as exc:
+                if nested_errors is not None:
+                    nested_errors.append(f"Nested archive extraction failed ({npath.name}): {exc}")
+                else:
+                    raise
 
 
 def _iter_files(root: Path, recursive: bool) -> Iterable[Path]:
@@ -911,6 +1081,24 @@ def _stem_matches_video(sub_name: str, video_stem: str) -> bool:
     return sub_stem == video_stem or sub_stem.startswith(video_stem + ".")
 
 
+def _dir_season_hint(target_dir: Path) -> Optional[int]:
+    """Infer season number from target_dir or its immediate parent directory name."""
+    return parse_season_num(target_dir.name) or parse_season_num(target_dir.parent.name)
+
+
+def _merge_tokens(*token_lists: Sequence[str]) -> List[str]:
+    """Merge multiple release token lists while preserving order and deduplicating case-insensitively."""
+    out: List[str] = []
+    seen: Set[str] = set()
+    for tlist in token_lists:
+        for t in tlist:
+            low = t.lower()
+            if low not in seen:
+                seen.add(low)
+                out.append(t)
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Subcommand: scan
 # ---------------------------------------------------------------------------
@@ -919,6 +1107,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
     target_lang = normalize_lang(args.lang)
     recursive = bool(getattr(args, "recursive", False))
     allow_bi_fb = bool(getattr(args, "allow_bilingual_fallback", False))
+    dir_season = _dir_season_hint(target_dir)
 
     result: Dict[str, Any] = {
         "target_dir": str(target_dir),
@@ -947,7 +1136,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
     sub_entries = []
     for s in subs:
         rel_p = s.relative_to(target_dir)
-        ep = parse_episode_from_path(rel_p)
+        ep = parse_episode_from_path(rel_p, archive_name=f"S{dir_season:02d}" if dir_season is not None else "")
         size = s.stat().st_size
         flang = classify_filename_lang(s.name)
         cues = 0
@@ -975,7 +1164,7 @@ def cmd_scan(args: argparse.Namespace) -> int:
     token_counts: Dict[str, int] = {}
     for v in videos:
         rel_v = v.relative_to(target_dir)
-        ep = parse_episode_from_path(rel_v)
+        ep = parse_episode_from_path(rel_v, archive_name=f"S{dir_season:02d}" if dir_season is not None else "")
         tokens = parse_release_tokens(v.name)
         for t in tokens:
             token_counts[t] = token_counts.get(t, 0) + 1
@@ -1033,6 +1222,44 @@ def parse_download_count(raw: Any) -> int:
     return max(int(val), 0)
 
 
+def _extract_seasons_from_text(text: str) -> Tuple[Set[int], bool]:
+    """Extract mentioned season numbers and whether text indicates a multi-season complete collection."""
+    seasons: Set[int] = set()
+    is_multi = False
+    for m in re.finditer(r"(?<![a-zA-Z0-9])S(\d{1,2})\s*[-~至到]\s*S?(\d{1,2})(?![0-9])", text, re.IGNORECASE):
+        a, b = int(m.group(1)), int(m.group(2))
+        if b > a and b - a <= 30:
+            seasons.update(range(a, b + 1))
+            is_multi = True
+    if re.search(r"全\s*\d{1,2}\s*季|全系列|Complete\s+Series", text, re.IGNORECASE):
+        is_multi = True
+    for m in re.finditer(r"(?<![a-zA-Z0-9])S(\d{1,2})(?![0-9])", text, re.IGNORECASE):
+        seasons.add(int(m.group(1)))
+    for m in re.finditer(r"(?<![a-zA-Z0-9])Season[.\-_ ]*(\d{1,2})(?![0-9])", text, re.IGNORECASE):
+        seasons.add(int(m.group(1)))
+    for m in re.finditer(r"第\s*([0-9一二两兩三四五六七八九十]{1,3})\s*季", text):
+        sn = _cn_to_int(m.group(1))
+        if sn is not None:
+            seasons.add(sn)
+    return seasons, is_multi
+
+
+def _release_token_matches(token: str, rel_str: str) -> bool:
+    """Boundary-safe release token matching with Blu-Ray/WEB-DL/H.265 normalization."""
+    tok_low = token.lower().strip()
+    if not tok_low:
+        return False
+    if re.search(r"(?<![a-z0-9])" + re.escape(tok_low) + r"(?![a-z0-9])", rel_str):
+        return True
+    # Normalize punctuation variants like Blu-Ray <-> BluRay, WEB-DL <-> WEBDL, H.265 <-> H265
+    tok_compact = re.sub(r"[-._]", "", tok_low)
+    if tok_compact != tok_low or tok_compact in ("bluray", "webdl", "h265", "h264"):
+        rel_compact = re.sub(r"(blu)[-._](ray)|(web)[-._](dl)|(h)[-._](26[45])", r"\1\2\3\4\5\6", rel_str)
+        if re.search(r"(?<![a-z0-9])" + re.escape(tok_compact) + r"(?![a-z0-9])", rel_compact):
+            return True
+    return False
+
+
 def score_candidate(
     cand: Dict[str, Any],
     target_episode: Optional[str],
@@ -1045,13 +1272,35 @@ def score_candidate(
     score = 0
     reasons: List[str] = []
 
+    title_rel = f"{cand.get('title', '')} {cand.get('release', '')}"
     eps = [str(e).upper() for e in cand.get("episodes", []) if str(e).strip()]
-    is_pack = bool(cand.get("is_season_pack")) or is_season_pack_name(
-        f"{cand.get('title', '')} {cand.get('release', '')}"
-    )
+    is_pack = bool(cand.get("is_season_pack")) or is_season_pack_name(title_rel)
     need_many = (len(missing_episodes) >= 3) or (target_count >= 3)
 
-    if missing_episodes:
+    # Detect explicit season mismatch (prevents S02 pack from outranking S03 pack)
+    target_seasons: Set[int] = set()
+    for me in list(missing_episodes) + ([target_episode] if target_episode else []):
+        m_ts = re.match(r"^S(\d{1,2})E\d+$", str(me).upper())
+        if m_ts:
+            target_seasons.add(int(m_ts.group(1)))
+    cand_seasons, cand_is_multi = _extract_seasons_from_text(title_rel)
+    for ce in eps:
+        m_cs = re.match(r"^S(\d{1,2})E\d+$", ce)
+        if m_cs:
+            cand_seasons.add(int(m_cs.group(1)))
+    season_mismatch = (
+        bool(target_seasons)
+        and bool(cand_seasons)
+        and not (target_seasons & cand_seasons)
+        and not cand_is_multi
+    )
+
+    if season_mismatch:
+        score -= 120
+        cs_str = ",".join(f"S{s:02d}" for s in sorted(cand_seasons))
+        ts_str = ",".join(f"S{s:02d}" for s in sorted(target_seasons))
+        reasons.append(f"season_mismatch:{cs_str}!={ts_str}")
+    elif missing_episodes:
         covered = sum(1 for me in missing_episodes if any(episode_compatible(me, ce) for ce in eps))
         if is_pack and need_many:
             score += 120
@@ -1096,8 +1345,8 @@ def score_candidate(
     else:
         score -= 40
 
-    rel_str = f"{cand.get('release', '')} {cand.get('title', '')}".lower()
-    matched_tokens = [t for t in release_tokens if t.lower() in rel_str]
+    rel_str = title_rel.lower()
+    matched_tokens = [t for t in release_tokens if _release_token_matches(t, rel_str)]
     if matched_tokens:
         score += 15 * len(matched_tokens)
         reasons.append("release_tokens:" + ",".join(matched_tokens))
@@ -1239,6 +1488,8 @@ def cmd_install(args: argparse.Namespace) -> int:
         return 1
 
     # Scan target_dir for videos to support auto-renaming & token affinity
+    dir_season = _dir_season_hint(target_dir)
+    dir_season_tag = f"S{dir_season:02d}" if dir_season is not None else ""
     videos: List[Dict[str, Any]] = []
     if target_dir.exists():
         for p in sorted(target_dir.iterdir()):
@@ -1246,7 +1497,7 @@ def cmd_install(args: argparse.Namespace) -> int:
                 videos.append({
                     "path": p,
                     "stem": p.stem,
-                    "episode": parse_episode_key(p.name),
+                    "episode": parse_episode_from_path(Path(p.name), archive_name=dir_season_tag),
                     "tokens": parse_release_tokens(p.name),
                 })
 
@@ -1263,7 +1514,7 @@ def cmd_install(args: argparse.Namespace) -> int:
             elif ext in ARCHIVE_EXTS:
                 sub_out = tmp_path / f"arc_{idx}_{inp.stem}"
                 try:
-                    extract_archive(inp, sub_out)
+                    extract_archive(inp, sub_out, nested_errors=errors)
                 except Exception as exc:
                     errors.append(f"Archive extraction failed ({inp.name}): {exc}")
                     continue
@@ -1273,6 +1524,9 @@ def cmd_install(args: argparse.Namespace) -> int:
                         if fn.startswith(".") or fn.startswith("._"):
                             continue
                         fp = Path(root) / fn
+                        if not _is_safe_extracted_file(fp, sub_out):
+                            warnings.append(f"Skipped unsafe symlink/path outside archive root: {fn}")
+                            continue
                         if fp.suffix.lower() in SUB_EXTS:
                             candidates_paths.append((fp, fp.relative_to(sub_out)))
             else:
@@ -1291,7 +1545,7 @@ def cmd_install(args: argparse.Namespace) -> int:
                 clang = classify_content_lang(sample)
                 final_lang = resolve_final_lang(flang, clang)
                 ep = parse_episode_from_path(rel_p, archive_name=inp.name)
-                sub_tokens = parse_release_tokens(fp.name) or parse_release_tokens(inp.name)
+                sub_tokens = _merge_tokens(parse_release_tokens(fp.name), parse_release_tokens(inp.name))
                 extracted.append(
                     ExtractedSub(
                         src_path=fp,
@@ -1409,6 +1663,7 @@ def cmd_install(args: argparse.Namespace) -> int:
 
     installed: List[Dict[str, Any]] = []
     matched_video_names: Set[str] = set()
+    used_dest_names: Set[str] = set()
     for item, matched_video in selected:
         if matched_video:
             matched_video_names.add(matched_video["path"].name)
@@ -1419,6 +1674,16 @@ def cmd_install(args: argparse.Namespace) -> int:
             dest_name = f"{matched_video['stem']}{suffix}{item.ext}"
         else:
             dest_name = item.rel_name
+            if dest_name.lower() in used_dest_names:
+                base_stem = Path(dest_name).stem
+                ep_prefix = f"{item.episode}_" if item.episode else ""
+                candidate_name = f"{ep_prefix}{base_stem}{item.ext}"
+                dup_idx = 2
+                while candidate_name.lower() in used_dest_names:
+                    candidate_name = f"{ep_prefix}{base_stem}_{dup_idx}{item.ext}"
+                    dup_idx += 1
+                dest_name = candidate_name
+        used_dest_names.add(dest_name.lower())
 
         dest_path = target_dir / dest_name
         status = "dry_run" if args.dry_run else "installed"
@@ -1469,6 +1734,7 @@ def cmd_install(args: argparse.Namespace) -> int:
         "target_dir": str(target_dir),
         "requested_lang": target_lang,
         "installed_count": sum(1 for x in installed if x["status"] in ("installed", "dry_run")),
+        "skipped_exists_count": sum(1 for x in installed if x["status"] == "skipped_exists"),
         "coverage": {
             "matched_videos": len(matched_video_names),
             "total_videos": len(videos),
@@ -1484,7 +1750,7 @@ def cmd_install(args: argparse.Namespace) -> int:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="Subtitle Downloader local helper CLI (v1.0.0)")
+    p = argparse.ArgumentParser(description="Subtitle Downloader local helper CLI (v1.1.0)")
     sub = p.add_subparsers(dest="command", required=True)
 
     p_scan = sub.add_parser("scan", help="Scan target_dir for videos and missing subtitles")

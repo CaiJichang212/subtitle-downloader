@@ -1,4 +1,4 @@
-# Multi-Platform Subtitle Architecture (Commonality & Variability — v1.0.0)
+# Multi-Platform Subtitle Architecture (Commonality & Variability — v1.1.0)
 
 This document defines the shared core vs. provider-specific adapter boundaries for `subtitle-downloader`. When adding new subtitle platforms beyond `subhd`, follow this contract so the core workflow and `scripts/subtitle_helper.py` remain unchanged.
 
@@ -53,7 +53,7 @@ Every subtitle platform shares the same domain lifecycle and data structures. Th
 
 Different subtitle platforms vary across **7 dimensions**. Each provider adapter (`references/providers/<name>.md`) must declare its profile across all 7 dimensions:
 
-| Dimension | `subhd` (v1.0.0, Active) | `zimuku` (Planned) | `assrt` / 伪射手 (Planned) | `opensubtitles` (Planned) | `subdl` (Planned) |
+| Dimension | `subhd` (v1.1.0, Active) | `zimuku` (Planned) | `assrt` / 伪射手 (Planned) | `opensubtitles` (Planned) | `subdl` (Planned) |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **1. Domains & Mirrors** | `subhd.tv` (mirrors: `subhd.me`, `subhd.one`) | Rotating mirrors (`zimuku.org`, `srtku.com`, etc.) | `assrt.net` / `api.assrt.net` | `api.opensubtitles.com` | `api.subdl.com` |
 | **2. Transport Mode** | `browser` (2-turn Playwright + `prepare-download` XHR intercept) | `browser` or `http` (redirect chain) | `api` (REST JSON + direct file URL) | `api` (REST JSON + token) | `api` (REST JSON + ZIP) |
