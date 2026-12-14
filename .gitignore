@@ -1,26 +1,27 @@
-# macOS
-.DS_Store
-._*
-
-# Python
+# Python caches & virtual environments
 __pycache__/
 *.py[cod]
 *$py.class
-*.egg-info/
-.pytest_cache/
 .venv/
 venv/
+.pytest_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
 
-# Environment & local state
+# Local secrets & environment files
 .env
-.env.*
 *.env
-*.bak
-*.tmp
-*.log
 
-# Downloaded archives / temporary test artifacts
-downloads/
-*.rar
-*.zip
-*.7z
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Runtime logs & temporary outputs
+*.log
+tmp/
+temp/

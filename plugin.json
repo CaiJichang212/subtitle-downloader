@@ -1,0 +1,12 @@
+{
+  "name": "subtitle-downloader",
+  "displayName": "Subtitle Downloader",
+  "version": "1.0.0",
+  "description": "High-speed, extensible subtitle downloader plugin for TV shows and movies: deterministic 2-turn SubHD browser downloads with zero-false-positive script hygiene, season-pack ranking, CP936/nested archive extraction, bilingual-hans/hant content detection, encoding normalization, and video-matched auto-renaming.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "为目标目录中的剧集批量下载简体中英双语字幕并自动按视频名重命名",
+    "扫描目标视频目录，检查缺失的剧集字幕并统计已有字幕语言与完整性",
+    "将已下载的字幕压缩包按指定语言解压、校验编码并自动匹配安装到视频目录"
+  ]
+}

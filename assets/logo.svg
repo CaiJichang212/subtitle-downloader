@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded square badge with ~10% outer margin -->
+  <rect x="26" y="26" width="204" height="204" rx="44" fill="url(#bg)"/>
+  <!-- Film/Subtitle frame -->
+  <rect x="52" y="64" width="152" height="104" rx="16" fill="none" stroke="#F8FAFC" stroke-width="10"/>
+  <!-- Subtitle lines inside frame -->
+  <rect x="74" y="116" width="66" height="12" rx="6" fill="#F8FAFC"/>
+  <rect x="148" y="116" width="34" height="12" rx="6" fill="url(#accent)"/>
+  <rect x="74" y="138" width="108" height="12" rx="6" fill="#CBD5E1"/>
+  <!-- CC / Bilingual badge -->
+  <rect x="74" y="82" width="44" height="22" rx="6" fill="url(#accent)"/>
+  <text x="96" y="98" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="800" fill="#0F172A" text-anchor="middle">CC</text>
+  <!-- Download arrow at bottom center -->
+  <path d="M128 158 L128 202 M108 184 L128 204 L148 184" fill="none" stroke="#34D399" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
